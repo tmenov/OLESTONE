@@ -1,0 +1,844 @@
+<!DOCTYPE html><html lang='ru'><head>
+<meta charset = "utf-8">
+<meta name='viewport' content='width=540'>
+<title>WiFi-Radio</title>
+<style>
+body{margin:0; background-color:#18191a; text-size-adjust: none; -webkit-text-size-adjust: none; -moz-text-size-adjust: none; -ms-text-size-adjust: none; -webkit-tap-highlight-color: rgba(0,0,0,0); -webkit-tap-highlight-color: transparent;}
+::selection {background: #3e5050;}
+button, select, select:focus {outline: none;}
+input {outline: none;}
+table {border-collapse: collapse;}
+
+.icoPlay {background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMnB0IiBoZWlnaHQ9IjEycHQiIHZpZXdCb3g9IjAgMCAxMiAxMiIgdmVyc2lvbj0iMS4xIj48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDojNGU0ZjUwO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAyLjU1MDc4MSAwLjI2NTYyNSBDIDEuNDY4NzUgLTAuMzU1NDY5IDAuNTkzNzUgMC4xNTIzNDQgMC41OTM3NSAxLjM5ODQzOCBMIDAuNTkzNzUgMTAuNTg5ODQ0IEMgMC41OTM3NSAxMS44Mzk4NDQgMS40Njg3NSAxMi4zNDM3NSAyLjU1MDc4MSAxMS43MjY1NjIgTCAxMC41ODU5MzggNy4xMTcxODggQyAxMS42Njc5NjkgNi40OTYwOTQgMTEuNjY3OTY5IDUuNDkyMTg4IDEwLjU4NTkzOCA0Ljg3MTA5NCBaIE0gMi41NTA3ODEgMC4yNjU2MjUgIi8+PC9nPjwvc3ZnPg==);}
+.icoPause {background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMnB0IiBoZWlnaHQ9IjEycHQiIHZpZXdCb3g9IjAgMCAxMiAxMiIgdmVyc2lvbj0iMS4xIj48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojNGU0ZjUwO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSA0LjE1MjM0NCAwIEwgMS44NDc2NTYgMCBDIDEuMzM1OTM4IDAgMC45MjE4NzUgMC40MTQwNjIgMC45MjE4NzUgMC45MjE4NzUgTCAwLjkyMTg3NSAxMS4wNzgxMjUgQyAwLjkyMTg3NSAxMS41ODU5MzggMS4zMzU5MzggMTIgMS44NDc2NTYgMTIgTCA0LjE1MjM0NCAxMiBDIDQuNjY0MDYyIDEyIDUuMDc4MTI1IDExLjU4NTkzOCA1LjA3ODEyNSAxMS4wNzgxMjUgTCA1LjA3ODEyNSAwLjkyMTg3NSBDIDUuMDc4MTI1IDAuNDE0MDYyIDQuNjY0MDYyIDAgNC4xNTIzNDQgMCBaIE0gMTAuMTUyMzQ0IDAgTCA3Ljg0NzY1NiAwIEMgNy4zMzU5MzggMCA2LjkyMTg3NSAwLjQxNDA2MiA2LjkyMTg3NSAwLjkyMTg3NSBMIDYuOTIxODc1IDExLjA3ODEyNSBDIDYuOTIxODc1IDExLjU4NTkzOCA3LjMzNTkzOCAxMiA3Ljg0NzY1NiAxMiBMIDEwLjE1MjM0NCAxMiBDIDEwLjY2NDA2MiAxMiAxMS4wNzgxMjUgMTEuNTg1OTM4IDExLjA3ODEyNSAxMS4wNzgxMjUgTCAxMS4wNzgxMjUgMC45MjE4NzUgQyAxMS4wNzgxMjUgMC40MTQwNjIgMTAuNjY0MDYyIDAgMTAuMTUyMzQ0IDAgWiBNIDEwLjE1MjM0NCAwICIvPjwvZz48L3N2Zz4=);}
+.icoBack {background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMnB0IiBoZWlnaHQ9IjEycHQiIHZpZXdCb3g9IjAgMCAxMiAxMiIgdmVyc2lvbj0iMS4xIj48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojNGU0ZjUwO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxMC40NTcwMzEgMCBDIDEwLjI2OTUzMSAwIDEwLjAxNTYyNSAtMC4wMjM0Mzc1IDkuODEyNSAwLjExNzE4OCBMIDQuNDMzNTk0IDQuNjYwMTU2IEwgNC40MzM1OTQgMS4wNDI5NjkgQyA0LjQzMzU5NCAwLjQ2ODc1IDMuOTY4NzUgMCAzLjM5MDYyNSAwIEwgMS44MjgxMjUgMCBDIDEuMjUgMCAwLjc4NTE1NiAwLjQ2ODc1IDAuNzg1MTU2IDEuMDQyOTY5IEwgMC43ODUxNTYgMTAuOTU3MDMxIEMgMC43ODUxNTYgMTEuNTMxMjUgMS4yNSAxMiAxLjgyODEyNSAxMiBMIDMuMzkwNjI1IDEyIEMgMy45Njg3NSAxMiA0LjQzMzU5NCAxMS41MzEyNSA0LjQzMzU5NCAxMC45NTcwMzEgTCA0LjQzMzU5NCA3LjMxMjUgTCA5LjgxMjUgMTEuODUxNTYyIEMgMTAuMDE1NjI1IDExLjk5MjE4OCAxMC4yNjk1MzEgMTEuOTY4NzUgMTAuNDU3MDMxIDExLjk2ODc1IEMgMTEuMjE4NzUgMTEuOTY4NzUgMTEuMjE0ODQ0IDExLjI4OTA2MiAxMS4yMTQ4NDQgMTEuMTEzMjgxIEwgMTEuMjE0ODQ0IDAuODU1NDY5IEMgMTEuMjE0ODQ0IDAuNzEwOTM4IDExLjIxODc1IDAgMTAuNDU3MDMxIDAgWiBNIDEwLjQ1NzAzMSAwICIvPjwvZz48L3N2Zz4=);}
+.icoSearch {background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMnB0IiBoZWlnaHQ9IjEycHQiIHZpZXdCb3g9IjAgMCAxMiAxMiIgdmVyc2lvbj0iMS4xIj48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDojNGU0ZjUwO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxMS43MzQzNzUgOS42OTkyMTkgTCA4LjQ1MzEyNSA2LjQxNzk2OSBDIDkuMjY5NTMxIDQuNzUzOTA2IDguOTg4MjgxIDIuNjg3NSA3LjYwNTQ2OSAxLjMwNDY4OCBDIDUuODY3MTg4IC0wLjQzMzU5NCAzLjA0Njg3NSAtMC40MzM1OTQgMS4zMDQ2ODggMS4zMDQ2ODggQyAtMC40MzM1OTQgMy4wNDY4NzUgLTAuNDMzNTk0IDUuODY3MTg4IDEuMzA0Njg4IDcuNjA1NDY5IEMgMi42ODc1IDguOTkyMTg4IDQuNzUzOTA2IDkuMjY5NTMxIDYuNDE3OTY5IDguNDUzMTI1IEwgOS42OTkyMTkgMTEuNzM0Mzc1IEMgMTAuMTI4OTA2IDEyLjE2NDA2MiAxMC45MzM1OTQgMTIuMDU4NTk0IDExLjQ5NjA5NCAxMS40OTYwOTQgQyAxMi4wNTg1OTQgMTAuOTM3NSAxMi4xNjc5NjkgMTAuMTI4OTA2IDExLjczNDM3NSA5LjY5OTIxOSBaIE0gNi4yODkwNjIgNi4yODkwNjIgQyA1LjI3NzM0NCA3LjMwNDY4OCAzLjYzNjcxOSA3LjMwMDc4MSAyLjYyNSA2LjI4OTA2MiBDIDEuNjA5Mzc1IDUuMjc3MzQ0IDEuNjA5Mzc1IDMuNjM2NzE5IDIuNjI1IDIuNjI1IEMgMy42MzY3MTkgMS42MDkzNzUgNS4yNzczNDQgMS42MDkzNzUgNi4yODkwNjIgMi42MjUgQyA3LjMwMDc4MSAzLjYzMjgxMiA3LjMwMDc4MSA1LjI3NzM0NCA2LjI4OTA2MiA2LjI4OTA2MiBaIE0gNi4yODkwNjIgNi4yODkwNjIgIi8+PC9nPjwvc3ZnPg==);}
+.icoDownload{background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMnB0IiBoZWlnaHQ9IjEycHQiIHZpZXdCb3g9IjAgMCAxMiAxMiIgdmVyc2lvbj0iMS4xIj48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDojNGU0ZjUwO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxMS4yMjI2NTYgNi42NTIzNDQgQyAxMS4xODM1OTQgNi41NTg1OTQgMTEuMDkzNzUgNi40OTYwOTQgMTAuOTkyMTg4IDYuNDk2MDk0IEwgOC4yNTM5MDYgNi40OTYwOTQgTCA4LjI1MzkwNiAwLjI1IEMgOC4yNTM5MDYgMC4xMTMyODEgOC4xNDA2MjUgMCA4LjAwMzkwNiAwIEwgNC4wMDM5MDYgMCBDIDMuODY3MTg4IDAgMy43NTc4MTIgMC4xMTMyODEgMy43NTc4MTIgMC4yNSBMIDMuNzU3ODEyIDYuNDk2MDk0IEwgMS4wMDc4MTIgNi40OTYwOTQgQyAwLjkwNjI1IDYuNDk2MDk0IDAuODE2NDA2IDYuNTU4NTk0IDAuNzc3MzQ0IDYuNjUyMzQ0IEMgMC43MzgyODEgNi43NDYwOTQgMC43NTc4MTIgNi44NTE1NjIgMC44MjgxMjUgNi45MjU3ODEgTCA1LjgxNjQwNiAxMS45MjU3ODEgQyA1Ljg2MzI4MSAxMS45NzI2NTYgNS45MjU3ODEgMTIgNS45OTIxODggMTIgQyA2LjA1ODU5NCAxMiA2LjEyMTA5NCAxMS45NzI2NTYgNi4xNjc5NjkgMTEuOTI1NzgxIEwgMTEuMTY3OTY5IDYuOTI1NzgxIEMgMTEuMjQyMTg4IDYuODUxNTYyIDExLjI2MTcxOSA2Ljc0NjA5NCAxMS4yMjI2NTYgNi42NTIzNDQgWiBNIDExLjIyMjY1NiA2LjY1MjM0NCAiLz48L2c+PC9zdmc+);}
+#id_bitrate {float: right; width: 32px; height: 32px; margin: 6px -10px 0 0; background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCA1NSA4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjYjBiM2I4Ij48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDgwKSI+PHJlY3QgeD0iLTEwIiB3aWR0aD0iMTUiIGhlaWdodD0iMjAiIHJ4PSIzIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJoZWlnaHQiICAgICAgICAgICAgICAgICBiZWdpbj0iMHMiIGR1cj0iNC4zcyIgdmFsdWVzPSIyMDs0NTs1Nzs4MDs2NDszMjs2Njs0NTs2NDsyMzs2NjsxMzs2NDs1NjszNDszNDsyOzIzOzc2Ozc5OzIwIiBjYWxjTW9kZT0ibGluZWFyIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIgLz48L3JlY3Q+PHJlY3QgeD0iMTAiIHdpZHRoPSIxNSIgaGVpZ2h0PSI4MCIgcng9IjMiPjxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9ImhlaWdodCIgYmVnaW49IjBzIiBkdXI9IjJzIiB2YWx1ZXM9IjgwOzU1OzMzOzU7NzU7MjM7NzM7MzM7MTI7MTQ7NjA7ODAiIGNhbGNNb2RlPSJsaW5lYXIiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiAvPjwvcmVjdD48cmVjdCB4PSIzMCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjUwIiByeD0iMyI+PGFuaW1hdGUgYXR0cmlidXRlTmFtZT0iaGVpZ2h0IiBiZWdpbj0iMHMiIGR1cj0iMS40cyIgdmFsdWVzPSI1MDszNDs3ODsyMzs1NjsyMzszNDs3Njs4MDs1NDsyMTs1MCIgY2FsY01vZGU9ImxpbmVhciIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIC8+PC9yZWN0PjxyZWN0IHg9IjUwIiB3aWR0aD0iMTUiIGhlaWdodD0iMzAiIHJ4PSIzIj48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJoZWlnaHQiIGJlZ2luPSIwcyIgZHVyPSIycyIgdmFsdWVzPSIzMDs0NTsxMzs4MDs1Njs3Mjs0NTs3NjszNDsyMzs2NzszMCIgY2FsY01vZGU9ImxpbmVhciIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiIC8+PC9yZWN0PjwvZz48L3N2Zz4=);}
+#id_note {width: 72px; height: 72px; left: 50%; top: 50%; position: relative; transform: translate(-50%,-50%); background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSI1NHB0IiBoZWlnaHQ9IjU0cHQiIHZpZXdCb3g9IjAgMCA1NCA1NCIgdmVyc2lvbj0iMS4xIj48ZyBpZD0ic3VyZmFjZTEiPjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoNjkuMDE5NjA4JSw3MC4xOTYwNzglLDcyLjE1Njg2MyUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSA1My4yNzczNDQgMC40MjE4NzUgQyA1Mi44MjgxMjUgMC4wNTQ2ODc1IDUyLjIzNDM3NSAtMC4wNzAzMTI1IDUxLjY1NjI1IDAuMDQyOTY4OCBMIDE2Ljk0MTQwNiA3Ljc1NzgxMiBDIDE2LjA1ODU5NCA3Ljk1MzEyNSAxNS40Mjk2ODggOC43MzgyODEgMTUuNDI5Njg4IDkuNjQwNjI1IEwgMTUuNDI5Njg4IDQwLjE1MjM0NCBDIDEzLjgxMjUgMzkuMTcxODc1IDExLjgyMDMxMiAzOC41NzAzMTIgOS42NDQ1MzEgMzguNTcwMzEyIEMgNC4zMjgxMjUgMzguNTcwMzEyIDAgNDIuMDI3MzQ0IDAgNDYuMjg1MTU2IEMgMCA1MC41MzkwNjIgNC4zMjgxMjUgNTMuOTk2MDk0IDkuNjQ0NTMxIDUzLjk5NjA5NCBDIDE0Ljk1NzAzMSA1My45OTYwOTQgMTkuMjg1MTU2IDUwLjUzOTA2MiAxOS4yODUxNTYgNDYuMjg1MTU2IEwgMTkuMjg1MTU2IDIyLjc1NzgxMiBMIDUwLjE0NDUzMSAxNS45MDIzNDQgTCA1MC4xNDQ1MzEgMzIuNDM3NSBDIDQ4LjUyNzM0NCAzMS40NTcwMzEgNDYuNTM1MTU2IDMwLjg1NTQ2OSA0NC4zNTU0NjkgMzAuODU1NDY5IEMgMzkuMDM5MDYyIDMwLjg1NTQ2OSAzNC43MTQ4NDQgMzQuMzE2NDA2IDM0LjcxNDg0NCAzOC41NzAzMTIgQyAzNC43MTQ4NDQgNDIuODI0MjE5IDM5LjAzOTA2MiA0Ni4yODUxNTYgNDQuMzU1NDY5IDQ2LjI4NTE1NiBDIDQ5LjY3NTc4MSA0Ni4yODUxNTYgNTQgNDIuODI0MjE5IDU0IDM4LjU3MDMxMiBMIDU0IDEuOTI1NzgxIEMgNTQgMS4zMzk4NDQgNTMuNzM4MjgxIDAuNzg5MDYyIDUzLjI3NzM0NCAwLjQyMTg3NSBaIE0gNTMuMjc3MzQ0IDAuNDIxODc1ICIvPjwvZz48L3N2Zz4=);}
+.icoPlay {width: 16px; height: 16px; margin: 16px 0 0 17px;}
+.icoPause, .icoNext, .icoBack, .icoSearch, .icoDownload {width: 16px; height: 16px; margin: 16px 0 0 16px;}
+
+h2, h3 {font-weight:normal; font-size: 21px; color:#b0b3b8;}
+a:link, a:visited, a:hover, a:active {text-decoration: none; color: #a0bbbb;}
+
+.lab0 {margin: 0 0 12px 0;}
+.lab1 {margin: 0;}
+.lab2 {margin: 0 0 12px 0;}
+.lab3 {margin: 0 0 16px 0;}
+.lab4 {margin: 0 0 10px 0;}
+.lab5 {margin: 0 0 8px 0;}
+.lab6 {margin: 8px 0 18px 0;}
+.lab7 {margin: 0 0 7px 0;}
+.lab8 {margin: 7px 0 17px 0;}
+.lab0, .lab1 {width: 500px; float: left;}
+.lab2, .lab3, .lab4, .lab5, .lab6, .lab7, .lab8 {width: 100%; float: left;}
+
+#id_main {width: 516px; margin: 8px auto; color:#a0bbbb; padding: 1px 12px 1px 12px; border-radius: 4px; background-color:#242526; box-shadow: 0 0 10px rgba(0,0,0,0.2); MozBoxShadow: 0 0 10px rgba(0,0,0,0.2); webkitBoxShadow = 0 0 10px rgba(0,0,0,0.2); font-family: Helvetica; font-size: 18px;}
+#id_title {width: 100%; float: left; margin: 0 0 18px 0;}
+#id_info {margin: 0 0 0 8px; padding: 2px 6px 3px 5px; text-align: center; color:#b0b3b8; background:#3a3b3c; border: 1px solid #3a3b3c; border-radius: 4px;}
+
+.btn {width: 100%; margin: -4px 3px -2px 0;}
+.btn2 {width: 125px; margin: -4px 3px -2px 0;}
+.btn3 {margin: -4px 3px -1px 0;}
+.btn4 {width: 255px; margin: 12px 3px -2px 0;}
+.btn, .btn2, .btn3, .btn4 {color:#b0b3b8; height: 48px; background:#3a3b3c; border: 1px solid #3a3b3c; border-radius: 4px; outline: none; font-family: Helvetica; font-size: 18px;}
+.btn:hover,.btn2:hover, .btn3:hover, .btn4:hover, #id_info:hover {background: #4e4f50; border: 1px solid #4e4f50; cursor: pointer;}
+.btn:active, .btn2:active, .btn3:active, .btn4:active, #id_info:active {background: #b0b3b8; border: 1px solid #b0b3b8; color:#3e5050;}
+
+.ed {width: 34px; padding: 0 6px;}
+.ed2 {width: 241px; margin: 0 4px 0 0; padding: 0 6px;}
+.ed3 {width: 502px; padding: 0 6px;}
+.ed4 {width: 255px; margin: 0 4px 10px 0; padding: 0 6px;}
+.ed5 {width: 100%; margin: 4px 0 12px 0; padding: 0 26px 0 6px}
+.ed, .ed2, .ed3, .ed4, .ed5 {height: 48px; border: 1px solid #b0b3b8; background-color:#242526; color:#a0bbbb; font-family: Helvetica; font-size: 18px; border-radius: 4px;}
+
+.box {text-align: center; height: 160px; width: 450px; left: 50%; top: 50%; position: fixed; transform: translate(-50%,-50%);}
+#id_pbar {width:100%; height: 48px; background:#242526; border-radius: 4px; display:table; position: relative;}
+#id_line {width:0%; height: 48px; background: #4e4f50; border-radius: 4px; display:inline-block; position: absolute;  
+-webkit-transition: width .4s ease-in-out; -moz-transition: width .4s ease-in-out; -ms-transition: width .4s ease-in-out; -o-transition: width .4s ease-in-out; transition: width .4s ease-in-out;}
+#id_progress {text-align: center; display: table-cell; vertical-align: middle; position: relative;}
+#overlay {z-index: 1000; display: none; position: fixed; left: 0; right: 0; top: 0; bottom: 0; margin:0; background-color:#18191a; color:#a0bbbb; font-family: Helvetica; font-size: 18px;}
+
+input[type=checkbox] {display: none;}
+.checkBX {float:left; width: 16px; margin-bottom: 2px; position: relative;}
+.checkBX label {position: absolute;  width: 28px; height: 28px; top: -3px; border-radius: 4px; background-color:#3a3b3c;}
+.checkBX label:after {opacity: 0; content: ''; position: absolute; width: 9px; height: 5px; background: transparent; top: 8px; left: 8px; border: 3px solid #fcfff4; border-top: none; 
+border-right: none; -webkit-transform: rotate(-45deg); -moz-transform: rotate(-45deg); -o-transform: rotate(-45deg);-ms-transform: rotate(-45deg); transform: rotate(-45deg);}
+.checkBX input[type=checkbox]:checked + label:after {opacity: 1;}
+.labelBX {float:left; padding: 0 6px 0 20px;}
+
+input[type="range"] {display: block; -webkit-appearance: none; background-color: #4e4f50; width: 132px; height: 5px;
+   border-radius: 5px; margin: 21px 6px 0 0; outline: 0; float: left;}
+input[type="range"]::-webkit-slider-thumb {-webkit-appearance: none; background-color: #b0b3b8; width: 20px; height: 20px; border-radius: 50%; margin-top: -7px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); cursor: pointer; border: 0;}
+input[type="range"]::-moz-range-track {display: block; -moz-appearance: none; background-color: #4e4f50; width: 132px; height: 5px;
+   border-radius: 5px; margin: 21px 6px 0 0; outline: 0; float: left;}
+input[type="range"]::-moz-range-thumb {-moz-appearance: none; background-color: #b0b3b8; width: 20px; height: 20px; border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); cursor: pointer; border: 0;}
+input[type="range"]::-moz-range-progress {height: 5px; border-radius: 5px; background-color: #b0b3b8;}
+.slider {--range: calc(var(--max) - var(--min)); --ratio: calc((var(--val) - var(--min))/var(--range)); --sx: calc(.5*1.5em + var(--ratio)*(100% - 1.5em)); margin: 0; padding: 0; width: 100%; height: 1.5em; border: none;}
+.js .slider::-webkit-slider-runnable-track {height: 5px; border-radius: 5px; background: linear-gradient(#b0b3b8, #b0b3b8) 0/var(--sx) 100% no-repeat #4e4f50;}
+
+input[type="file"] {width: 512px; margin: -4px 0 -2px 0; font-family: Helvetica; font-size: 18px;}
+input[type="file"]::-webkit-file-upload-button {height: 48px; color:#a0bbbb; background: #3a3b3c; border: 1px solid #3a3b3c; border-radius: 4px; outline: none;}
+input[type="file"]::-webkit-file-upload-button:hover {background: #4e4f50; border: 1px solid #4e4f50; cursor: pointer;}
+input[type="file"]::-webkit-file-upload-button:active {background: #b0b3b8; border: 1px solid #b0b3b8; color:#3e5050;}
+
+select {-moz-appearance: none; -webkit-appearance: none; appearance: none; background-repeat: no-repeat; background-size: 11px auto; background-position: right 8px center;background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2MCA0MCc+PHBvbHlnb24gcG9pbnRzPScwLDAgNjAsMCAzMCw0MCcgc3R5bGU9J2ZpbGw6I2IwYjNiODsnLz48L3N2Zz4=);}
+
+#id_dhcp, #id_con, #id_con2 {width: 100%; height: 0; overflow: hidden; -webkit-transition: height 0.4s ease; -moz-transition: height 0.4s ease; -o-transition: height 0.4s ease; -ms-transition: height 0.4s ease; transition: height 0.4s ease;}
+#id_img {width: 540px; height: 304px; background-repeat: no-repeat; background-size: cover; -moz-background-size: cover;}
+#id_idiv {float: left; width: 540px; height: 304px; margin: 0 0 18px -12px; background: #3a3b3c;}
+.vBtn {float: left; width: 48px; height: 48px; margin: 0 8px 0 0; background: #b0b3b8; -moz-border-radius: 24px; -webkit-border-radius: 24px; border-radius: 24px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);}
+.vBtn:hover {cursor: pointer;}
+.vBtn:active {background: #FFF;}
+.vol {float: left; padding: 12px 0 0 0;}
+</style></head>
+
+<body onload='init()'>
+<audio id='audioElement' preload='none' onerror='hide()'></audio>
+<div id='overlay'><div class='box'><a id='stBox'></a>
+<p><div id='id_pbar'><div id='id_line'></div><div id='id_progress'>0%</div></div></p>
+</div></div>
+<div id='id_main'>
+<h3><a id='id_name'></a><div style='float: right;'><a id='id_bt'></a></div></h3>
+<div id='id_idiv'><div id='id_note'></div><div id='id_img'></div></div>
+<a id='id_title'></a>
+<div class='lab0'>
+  <div id='id_pl' class='vBtn' onclick='play_click()'><div class='icoPlay'></div></div>
+  <div id='id_st' class='vBtn' onclick='stop_click(1)'><div class='icoPause'></div></div>
+  <div class='vBtn' onclick='radio_switch(false)'><div class='icoBack'></div></div>
+  <div class='vBtn' onclick='radio_switch(true)'><div class='icoBack' style='transform: scaleX(-1)'></div></div>
+  <div class='vBtn' title='Поиск в YouTube' onclick="if (id_title.text != '') window.open('https://www.youtube.com/results?search_query='+id_title.text,'_blank').focus()"><div class='icoSearch'></div></div>
+  <div class='vBtn' title='Скачать mp3' onclick="if (id_title.text != '') download_mp3()"><div class='icoDownload'></div></div>
+  <input type='range' class='slider' id='id_range' min='0' max='100' value='100' onchange="audioElement.volume=parseInt(id_range.value)/100;" oninput="id_vol.textContent = parseInt(id_range.value)+'%'";/>
+  <div class='vol'><a id='id_vol'>100%</a></div>
+  <div id='id_bitrate'></div>
+</div>
+<select id='id_radio' class='ed5' onchange='radio_click()' onkeydown='if (event.shiftKey) id_URL.value = id_radio.options[id_radio.selectedIndex].text;'></select>
+<div class='lab3'><input type='text' class='ed3' id='id_URL' placeholder='Ссылка на радио' maxlength='80' value='' autocomplete='off' spellcheck='false' title='Shift - редактировать ссылку&#010;Enter - тестировать ссылку' onkeydown='if (event.shiftKey) id_URL.value = id_radio.options[id_radio.selectedIndex].text; if (event.keyCode==13) radio_save(0);'></div>
+<table><tr>
+<td><input type='submit' class='btn2' value='Экспорт' onclick='export_list()'></td>
+<td><input type='file' accept='.txt' name='save' id='id_import' style='display:none' onchange='check_list()'>
+<input type='button' class='btn2' value='Импорт' onclick='stop_click(0); id_import.click();'></td>
+<td><input type='submit' class='btn2' value='Удалить' onclick='radio_del()'></td>
+<td><input type='submit' class='btn2' value='Сохранить' onclick='radio_save(1)'></td>
+</tr></table>
+
+<h3>Настройка инфракрасного пульта</h3>
+<div class='lab3'>
+<div class='checkBX'><input type='checkbox' class='checkBX' value='none' id='id_remote'/><label for='id_remote'></label></div><label class='labelBX' for='id_remote'>Включить ИК-приемник</label></div>
+<table><tr><td>
+<select id='id_irgpio' class='ed4' title='Подключение ИК-приемника'>
+<option value='0'>GPIO0</option><option value='1'>GPIO1</option><option value='4'>GPIO4</option><option value='5'>GPIO5</option><option value='12'>GPIO12</option><option value='13'>GPIO13</option><option  value='14'>GPIO14</option></select></td><td colspan='2'></td></tr>
+<tr><td><select id='id_irselect' class='ed4' title='Действие' onchange="id_code.value = ''; if (ircode[id_irselect.selectedIndex] != 0) id_code.value = ircode[id_irselect.selectedIndex];">
+<option>Воспроизведение</option><option>Стоп</option><option>Канал плюс</option><option>Канал минус</option><option>Громкость плюс</option><option>Громкость минус</option>
+<option>Канал 1</option><option>Канал 2</option><option>Канал 3</option><option>Канал 4</option><option>Канал 5</option>
+<option>Канал 6</option><option>Канал 7</option><option>Канал 8</option><option>Канал 9</option><option>Канал 10</option></select></td>
+<td><div class='lab5'><input type='submit' class='btn2' value='< Назад' onclick="if (id_irselect.selectedIndex > 0) {id_irselect.selectedIndex--;} else {id_irselect.selectedIndex = 15;} id_code.value = ''; if (ircode[id_irselect.selectedIndex] != 0) id_code.value = ircode[id_irselect.selectedIndex];"></div></td>
+<td><div class='lab5'><input type='submit' class='btn2' value='Вперед >' onclick="if (id_irselect.selectedIndex < 15) {id_irselect.selectedIndex++;} else {id_irselect.selectedIndex = 0;} id_code.value = ''; if (ircode[id_irselect.selectedIndex] != 0) id_code.value = ircode[id_irselect.selectedIndex];"></div></td></tr>
+<tr><td>
+<input type='text' class='ed2' maxlength='5' id='id_code' title='Код кнопки' placeholder='Код не установлен' onkeypress='return key(2)' autocomplete='off' spellcheck='false'>
+</td><td colspan='2'>Принятый код: <a id='id_rxcode'>0</a></td></tr><tr>
+<td><input type='submit' class='btn4' value='Удалить' onclick='ir_del_btn()'></td>
+<td colspan='2'><input type='submit' class='btn4' value='Сохранить' onclick='ir_save_btn()'></td>
+</tr></table><p></p>
+
+<h3>Настройка кнопок</h3>
+<div class='lab3'>
+<div class='checkBX'><input type='checkbox' class='checkBX' value='none' id='id_next'/><label for='id_next'></label></div><label class='labelBX' for='id_next'>Кнопка NEXT</label></div>
+<select id='id_nextgpio' class='ed4' title='Подключение кнопки NEXT'>
+<option value='0'>GPIO0</option><option value='1'>GPIO1</option><option value='4'>GPIO4</option><option value='5'>GPIO5</option><option value='12'>GPIO12</option><option value='13'>GPIO13</option><option  value='14'>GPIO14</option></select>
+<div class='lab6'>
+<div class='checkBX'><input type='checkbox' class='checkBX' value='none' id='id_back'/><label for='id_back'></label></div><label class='labelBX' for='id_back'>Кнопка BACK</label></div>
+<div class='lab7'>
+<select id='id_backgpio' class='ed4' title='Подключение кнопки BACK'>
+<option value='0'>GPIO0</option><option value='1'>GPIO1</option><option value='4'>GPIO4</option><option value='5'>GPIO5</option><option value='12'>GPIO12</option><option value='13'>GPIO13</option><option  value='14'>GPIO14</option></select></div>
+<input type='submit' class='btn' value='Сохранить' onclick='gpio_btn()'>
+
+<h3>Управление по расписанию</h3>
+<table><tr><td>
+<div class='lab4'><div class='checkBX'><input type='checkbox' value='None' id='id_stime1' /><label for='id_stime1'></label></div>
+<label for='id_stime1' class='labelBX'>Включение</label></div></td>
+<td><div class='lab4'><input type='text' title='Часы' maxlength='2' class='ed' id='h_on' onkeypress='return key(0)' value='00' size='2' autocomplete='off' spellcheck='false'>&nbsp;:
+<input type='text' title='Минуты' maxlength='2' class='ed' id='m_on' onkeypress='return key(0)' value='00' size='2' autocomplete='off' spellcheck='false'></div></td></tr>
+<tr><td><div class='lab3'>
+<div class='checkBX'><input type='checkbox' value='None' id='id_stime2' /><label for='id_stime2'></label></div>
+<label for='id_stime2' class='labelBX'>Выключение</label></div></div></td>
+<td><div class='lab3'><input type='text' title='Часы' maxlength='2' class='ed' id='h_off' onkeypress='return key(0)' value='00' size='2' autocomplete='off' spellcheck='false'>&nbsp;:
+<input type='text' title='Минуты' maxlength='2' class='ed' id='m_off' onkeypress='return key(0)' value='01' size='2' autocomplete='off' spellcheck='false'></div>
+</td></tr></table>
+<input type='submit' class='btn' value='Сохранить' onclick='time_btn()'>
+
+<h3>Настройка NTP сервера</h3>
+<p>Время: <a id='ntp_time'></a></p>
+<table>
+<tr><td><div class='lab4'><input type='text' class='ed2' maxlength='24' id='ntp_server' title='NTP-сервер' placeholder='NTP-сервер' onkeypress='return key(3)' autocomplete='off' spellcheck='false'></div></td></tr>
+<tr><td><input type='text' class='ed2' maxlength='3' id='ntp_timezone' title='Часовой пояс' placeholder='Часовой пояс' onkeypress='return key(2)' autocomplete='off' spellcheck='false'>
+</td></tr></table>
+<p><input type='submit' class='btn' value='Сохранить' onclick='ntp_btn()'></p>
+
+<h3>Настройка беспроводной сети</h3>
+<p>Уровень сигнала: <a id='id_rssi'></a> dBm</p>
+<div class='lab3'>
+<div class='checkBX'><input type='checkbox' class='checkBX' value='none' id='id_router' onchange="if (this.checked) {if (id_type.selectedIndex==0) {id_con.style.height='182px';} else {id_con.style.height='430px';}} else {id_con.style.height='0';}"/><label for='id_router'></label></div>
+<label class='labelBX' for='id_router' title='Подключение к роутеру 1 при включении&#010;или потере связи'>Подключатся к роутеру 1</label></div>
+<div id='id_con'>
+<table><tr><td>
+<select id='id_ssid' class='ed4' title='Точка доступа 1'></select></td><td><div class='lab2'><a id='id_gate'></a></div></td></tr>
+<tr><td><div class='lab4'>
+<input type='password' maxlength='24' class='ed2' id='id_pass' title='Пароль' placeholder='Пароль' autocomplete='off' spellcheck='false'></div></td>
+<td><div class='lab4'>
+<div class='checkBX'><input type='checkbox' onchange="id_pass.type = this.checked ? 'text':'password'" value='none' id='id_BX1' /><label for='id_BX1'></label></div>
+<div class='labelBX'><label for='id_BX1'>Показать пароль</label></div></div></td></tr>
+</table>
+<table><tr><td>
+<select id='id_type' class='ed4' title='Тип IP-адреса' onchange="if (id_type.selectedIndex==1) {id_dhcp.style.height='247px'; id_con.style.height='430px';} else {id_dhcp.style.height='0'; id_con.style.height='182px';}">
+<option>DHCP</option><option>Статический IP</option></select></td>
+<td><div class='lab2'><a id='id_IP'></a></div></td></tr></table>
+<div id='id_dhcp'><table><tr><td>
+<div class='lab2'><input type='text' class='ed2' maxlength='15' id='id_staticIP' title='IP-адрес' placeholder='IP-адрес' onkeypress='return key(1)' autocomplete='off' spellcheck='false'></div>
+<div class='lab2'><input type='text' class='ed2' maxlength='15' id='id_mask' title='Маска подсети' placeholder='Маска подсети' onkeypress='return key(1)' autocomplete='off' spellcheck='false'></div>
+<div class='lab2'><input type='text' class='ed2' maxlength='15' id='id_gateway' title='Основной шлюз' placeholder='Основной шлюз' onkeypress='return key(1)' autocomplete='off' spellcheck='false'></div>
+<div class='lab2'><input type='text' class='ed2' maxlength='15' id='id_dns' title='DNS-сервер' placeholder='DNS-сервер' onkeypress='return key(1)' autocomplete='off' spellcheck='false'>
+</td><td></td></tr></table></div>
+</div>
+<div class='lab8'>
+<div class='checkBX'><input type='checkbox' class='checkBX' value='none' id='id_router2' onchange="if (this.checked) id_con2.style.height='122px'; else id_con2.style.height='0';"/><label for='id_router2'></label></div>
+<label class='labelBX' for='id_router2' title='Подключение к роутеру 2 при включении&#010;или потере связи'>Подключатся к роутеру 2</label></div>
+<div id='id_con2'>
+<table><tr><td>
+<select id='id_ssid2' class='ed4' title='Точка доступа 2'></select></td><td><div class='lab2'><a id='id_gate2'></a></div></td></tr>
+<tr><td><div class='lab4'>
+<input type='password' maxlength='24' class='ed2' id='id_pass2' title='Пароль' placeholder='Пароль' autocomplete='off' spellcheck='false'></div></td>
+<td><div class='lab4'>
+<div class='checkBX'><input type='checkbox' onchange="id_pass2.type = this.checked ? 'text':'password'" value='none' id='id_BX2' /><label for='id_BX2'></label></div>
+<div class='labelBX'><label for='id_BX2'>Показать пароль</label></div></div></td></tr>
+</table>
+</div>
+<table><tr><td><div class='lab3'>
+<input type='text' class='ed2' maxlength='16' id='id_name_ap' title='Точка доступа ESP' placeholder='Точка доступа ESP' autocomplete='off' spellcheck='false'></div></td>
+<td><div class='lab3'>IP: 192.168.4.1</div></td>
+<tr><td><div class='lab3'><div class='checkBX'><input type='checkbox' value='none' id='id_llmnr' /><label for='id_llmnr'></label></div>
+<label for='id_llmnr' class='labelBX' title='Link-local Multicast Name Resolution&#010;Позволяет преобразовать имя хоста в IP-адрес'>LLMNR протокол</label></div></td><td></td></tr>
+<tr><td><div class='lab3'>
+<input type='text' class='ed2' maxlength='16' id='id_host_llmnr' title='Имя хоста LLMNR' placeholder='Имя хоста LLMNR' onkeypress='return key(3)' autocomplete='off' spellcheck='false' oninput="hostlocal(value)"></div></td>
+<td><div class='lab3'><a id='id_host'></a></div></td></tr></table>
+<input type='submit' class='btn' value='Сохранить' onclick='router_btn()'>
+
+<h3>Обновление прошивки</h3>
+<div class='lab1'>Версия прошивки: <a id='id_ver'>ESP12-20210627-1650</a>
+<p id='id_upd'>Доступно обновление: <a id='id_fw'></a><span id='id_info' title='Список изменений' onclick='alert(desc)'>...</span></p>
+<p>Версия ядра ESP8266: 3.0.1</p><p>Версия ESP8266Audio: 1.9.1</p></div>
+<input type='file' accept='.bin' name='update' id='id_binfile' style='display:none' onchange='id_nfile.textContent = id_binfile.files[0].name;'>
+<input type='button' class='btn3' value='Выберите файл' onclick='stop_click(0); source.close(); id_binfile.click();'><a id='id_nfile'>Файл не выбран</a>
+<table><tr>
+<td><input type='submit' class='btn4' value='Обновление из Интернета' onclick="if (desc.length > 0) {stop_click(0); cmd('upd');} else {alert('Последняя версия уже установлена');}"></td>
+<td><input type='submit' class='btn4' value='Обновление' onclick='firmware_update()'></td>
+</tr><tr>
+<td><input type='submit' class='btn4' value='Заводские настройки' onclick="if (confirm('Cбросить до заводских настроек?')) factory_reset()"></td>
+<td><input type='submit' class='btn4' value='Перезагрузка' onclick='reset_btn(10,true,true)'></td>
+</tr></table><p></p>
+</div></div></td></tr></table>
+
+<script type='text/javascript'>
+let flagGET = false, old_title, source, n_inst = 0, instance, videoId = '', desc = '', ircode = [];
+const maxRadio = 20;
+const IPunset = '(IP unset)';
+const proxy = 'https://cors.seregejb.workers.dev/?';
+id_upd.style.display = 'none';
+id_name.textContent = 'WiFi Радио';
+id_title.style.display = 'none';
+id_bitrate.style.display = 'none';
+id_st.style.display = 'none';
+id_bt.textContent = 'DEMO';
+audioElement.volume = 0.62;
+
+const rang = document.querySelector('[type=range]');
+rang.style.setProperty('--val', +rang.value);
+rang.style.setProperty('--max', +rang.max);
+rang.style.setProperty('--min', +rang.min);
+document.documentElement.classList.add('js');
+rang.addEventListener('input', e => {
+  rang.style.setProperty('--val', +rang.value);
+}, false);
+
+if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+  document.body.style.background = '#242526'; 
+  id_main.style.margin = '0';
+  id_main.style.boxShadow = 'none'; 
+  id_main.style.MozBoxShadow = 'none';
+  id_main.style.webkitBoxShadow = 'none';
+}
+
+function cmd(url){
+  request = new XMLHttpRequest();
+  request.open('GET', url, true);
+  request.send();
+}
+
+function img_visible(st){
+  if (st) {id_img.style.display = 'block'; id_note.style.display = 'none';}
+  else {id_img.style.display = 'none'; id_note.style.display = 'block';}
+}
+
+function hide(){
+  old_title = '';
+  id_pl.style.display = 'block';
+  id_st.style.display = 'none';
+  id_bitrate.style.display = 'none';
+  id_bt.textContent = '';
+  img_visible(false);
+}
+
+function initSSE(){
+  if (!!window.EventSource) {
+    source = new EventSource('/sse');
+    //source.addEventListener('open', function(e) {
+    //}, false);
+    source.addEventListener('error', function(e) {
+      if (e.target.readyState != EventSource.OPEN) {
+        id_title.textContent = 'Ошибка подключения к SSE';
+        hide();
+      }
+    }, false);
+    source.addEventListener('data', function(e) {
+      let s = e.data.split('\t').join('');
+      if (s.split('\"').length-1 > 4) {
+        let i = s.indexOf('\"',2);
+        s = s.slice(0,i) + s.slice(i+1);
+        i = s.indexOf('\"',2);
+        s = s.slice(0,i) + s.slice(i+1);
+      }
+      let arr = JSON.parse(s);
+      id_title.textContent = arr[0];
+      id_title.style.display = 'block';
+      id_bt.textContent = arr[2] + ' kbps';
+      id_radio.value = arr[3];
+      id_range.value = arr[4];
+      id_vol.textContent = arr[4] + '%'; 
+      rang.style.setProperty('--val', +rang.value);
+      ntp_time.textContent = arr[5];
+      if (arr[0] == '') id_title.style.display = 'none';
+      if (arr[0].indexOf('Ошибка') > -1 || arr[1] == 0) {hide();}
+      else {
+        id_pl.style.display = 'none';
+        id_st.style.display = 'block';
+        id_bitrate.style.display = 'block';
+        if (arr[6] == 0) id_name.textContent = arr[0];
+        if ((arr[0].indexOf(' - ') > -1 || arr[0].indexOf(' – ') > -1) &&  arr[0].indexOf(' -  - ') == -1 && arr[0].length > 3 && arr[6] == 1) {
+          if (arr[0] != old_title) {old_title = arr[0]; if (check_rus(old_title)) get_img_reserve(); else get_img(n_inst);}
+          else img_visible(true);
+        } else {
+          img_visible(false);
+        }
+      }
+    }, false);
+    source.addEventListener('time', function(e) {
+      let arr = JSON.parse(e.data);
+      ntp_time.textContent = arr[0];
+      id_rssi.textContent = arr[1];
+    }, false);
+    source.addEventListener('vol', function(e) {
+      id_range.value = e.data;
+      id_vol.textContent = e.data + '%';
+      rang.style.setProperty('--val', +rang.value); 
+    }, false);
+    source.addEventListener('ir', function(e) {
+      let arr = JSON.parse(e.data);
+      id_rxcode.textContent = arr[0];
+      id_range.value = arr[1];
+      id_vol.textContent = arr[1] + '%';
+      rang.style.setProperty('--val', +rang.value);
+      if (ircode.indexOf(arr[0]) != -1) {
+        id_irselect.selectedIndex = ircode.indexOf(arr[0]); 
+        id_code.value = ''; 
+        if (ircode[id_irselect.selectedIndex] != 0) id_code.value = ircode[id_irselect.selectedIndex];
+      }
+    }, false);
+    source.addEventListener('upd', function(e) {
+      if (e.data.indexOf('Ошибка') > -1) {alert(e.data); window.location.replace('/');}
+      else {stBox.innerHTML = '<h2>' + e.data + '</h2>'; reset_btn(48, false, false);}
+    }, false);
+  }
+}
+
+function init() {
+  let xhr = new XMLHttpRequest();
+  xhr.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+    try {
+      let myObj = JSON.parse(this.responseText);
+      if (myObj.config.status) {id_pl.style.display = 'none'; id_st.style.display = 'block';}
+      else {id_pl.style.display = 'block'; id_st.style.display = 'none';}
+      id_range.value = myObj.config.volume;
+      id_vol.textContent = myObj.config.volume+'%';
+      rang.style.setProperty('--val', +rang.value);
+      id_remote.checked = myObj.config.ir;
+      id_irgpio.value = myObj.config.ir_gpio;
+      if (myObj.config.code[0] != 0) id_code.value = myObj.config.code[0];
+      for (let i=0; i < myObj.config.code.length; i++){
+        ircode[i] = myObj.config.code[i];
+      }
+      id_back.checked = myObj.config.back;
+      id_next.checked = myObj.config.next;
+      id_backgpio.value = myObj.config.back_gpio;
+      id_nextgpio.value = myObj.config.next_gpio;
+      id_stime1.checked = myObj.config.stime1;
+      id_stime2.checked = myObj.config.stime2;
+      h_on.value = myObj.config.time_on.substring(0,2);
+      m_on.value = myObj.config.time_on.substring(3,5);
+      h_off.value = myObj.config.time_off.substring(0,2);
+      m_off.value = myObj.config.time_off.substring(3,5);
+      ntp_time.textContent = myObj.config.ntp_time;
+      ntp_server.value = myObj.config.ntp_server;
+      ntp_timezone.value = myObj.config.ntp_timezone;
+      id_rssi.textContent = myObj.config.rssi;
+      id_router.checked = myObj.config.router;
+      id_type.selectedIndex = myObj.config.dhcp;
+      if (id_router.checked) {
+        if (id_type.selectedIndex == 1) {id_dhcp.style.height='247px'; id_con.style.height='430px';} 
+        else {id_dhcp.style.height='0'; id_con.style.height='182px';}
+      } else id_con.style.height='0';
+      id_router2.checked = myObj.config.router2
+      if (id_router2.checked) id_con2.style.height='122px'; else id_con2.style.height='0';
+      id_llmnr.checked = myObj.config.llmnr;
+      id_host_llmnr.value = myObj.config.host_llmnr;
+      hostlocal(id_host_llmnr.value);
+      id_name_ap.value = myObj.config.name_ap;
+      if (myObj.config.ssid != '') {
+        let opt1 = document.createElement('option');
+        opt1.text = myObj.config.ssid;
+        id_ssid.add(opt1);
+      }
+      if (myObj.config.ssid2 != '') {
+        let opt2 = document.createElement('option');
+        opt2.text = myObj.config.ssid2;
+        id_ssid2.add(opt2);
+      }
+      for (let i = 0; i < myObj.config.scan.length; i++) {
+        let opt1 = document.createElement('option');
+        let opt2 = document.createElement('option');
+        opt1.text = myObj.config.scan[i];
+        opt2.text = myObj.config.scan[i];
+        if (myObj.config.scan[i] != myObj.config.ssid) id_ssid.add(opt1);
+        if (myObj.config.scan[i] != myObj.config.ssid2) id_ssid2.add(opt2);
+      }
+      id_pass.value = myObj.config.pass;
+      id_pass2.value = myObj.config.pass2;
+      id_IP.textContent = 'IP: '+myObj.config.ip;
+      if (myObj.config.n_rout == 1) {
+        id_gate2.textContent = 'IP: '+myObj.config.gateway;
+        id_gate.textContent = '';
+      } else {
+        id_gate.textContent = 'IP: '+myObj.config.gateway;
+        id_gate2.textContent = '';
+      }
+      if (myObj.config.ip != IPunset) id_staticIP.value = myObj.config.ip;
+      if (myObj.config.mask != IPunset) id_mask.value = myObj.config.mask;
+      if (myObj.config.gateway != IPunset) id_gateway.value = myObj.config.gateway;
+      if (myObj.config.dns != IPunset) id_dns.value = myObj.config.dns; 
+      for (let i = 0; i < myObj.playlist.radio.length; i++) {
+        let option2 = document.createElement('option');
+        option2.text = myObj.playlist.radio[i];
+        option2.value = i+1;
+        id_radio.add(option2);
+      }
+      id_radio.value = myObj.config.num;
+      get_instance();
+      get_version();
+      initSSE();
+    }
+    catch (e) {if (confirm('Ошибка чтения JSON файла\r\nCбросить до заводских настроек?')) factory_reset();}
+    }
+  }
+  xhr.open('GET','http://electronics.inf.ua/P40.files/json.txt',true);
+  xhr.send();
+}
+
+function get_http(url) {
+  flagGET = true;
+  let xhr = new XMLHttpRequest();
+  xhr.onreadystatechange = function() {
+    if (this.readyState == 4) {
+      if (this.status == 200) {
+        flagGET = false;
+      } else {
+        id_title.textContent = 'Ошибка подключения к WebServer';
+        hide();
+        flagGET = false;
+      }
+    }
+  }
+  xhr.open('GET',url,true);
+  xhr.send(); 
+}
+
+function download_mp3() {
+  if (!flagGET) {
+    flagGET = true;
+    let t = id_title.text;
+    if (t.indexOf('Ошибка') == -1 && ((t.indexOf(' - ') > -1) || (t.indexOf(' – ') > -1)) && t.length > 3 && videoId != ''){
+      id_title.textContent = 'Скачивание файла...';
+      hide();
+      let xhr = new XMLHttpRequest();
+      xhr.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+          if (this.responseText != '0') window.open(this.responseText, '_self');
+          else alert('Ошибка, попробуйте позже');
+          flagGET = false;
+        }
+      }
+      xhr.open('GET','download?id=' + videoId, true);
+      xhr.send();   
+    } else {
+      alert('Ошибка, название не найдено'); 
+      flagGET = false;
+    }
+  }
+}
+
+function get_instance() {
+  let xhr = new XMLHttpRequest();
+  xhr.onload = function() {
+    instance = JSON.parse(this.responseText);
+  }
+  xhr.open('GET', proxy + 'https://instances.invidio.us/instances.json?sort_by=health', true);
+  xhr.send();
+}
+
+function get_version() {
+  let xhr = new XMLHttpRequest();
+  xhr.onload = function() {
+    let fw = JSON.parse(this.responseText);
+    if (fw.version != id_ver.textContent) {
+      id_fw.textContent = fw.version;
+      for (let i = 0; i < fw.description.length; i++) {
+        desc += fw.description[i] + '\n';
+      }
+      id_upd.style.display = 'block';
+    }
+  }
+  xhr.open('GET', proxy + 'http://electronics.inf.ua/P40.files/ver.txt?x=' + Date.now(), true);
+  xhr.send();
+}
+
+function img_load() {
+  let img = new Image();
+  img.src = 'https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg';
+  img.onload = function() {
+    if (this.width != 1280) {
+      id_img.style.backgroundImage = "url('https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg')";
+      id_img.style.backgroundPositionY = '-51px';
+    } else {
+      id_img.style.backgroundImage = 'url(' + img.src + ')';
+      id_img.style.backgroundPositionY = '0';
+    }
+    img_visible(true);
+  }
+}
+
+function get_img_reserve() {
+  videoId = '';
+  n_inst = 0;
+  let xhr = new XMLHttpRequest();
+  xhr.onreadystatechange = function() {
+    if (this.readyState == 4){
+      if (this.status == 200) {
+        try {
+          let obj = JSON.parse(this.responseText);
+          videoId = obj.items[0].v;
+          if (videoId != '') img_load();
+          else img_visible(false);
+        } catch (e) {img_visible(false);}
+      } else {
+        img_visible(false);
+      }
+    }
+  }
+  let title = replace_str(id_title.textContent);
+  xhr.open('POST', proxy + 'https://ytconv.cc/ajaxSearch/index');
+  xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+  xhr.send('keyword=' + title);
+}
+
+function get_img(num) {
+  videoId = '';
+  let xhr = new XMLHttpRequest();
+  xhr.timeout = 3000;
+  xhr.onreadystatechange = function() {
+    if (this.readyState == 4){
+      if (this.status == 200) {
+        try {
+        let obj = JSON.parse(this.responseText);
+        videoId = obj[0].videoId;
+        img_load();
+        n_inst = num;
+        } catch (e) {if (num < 8) get_img(num + 1); else get_img_reserve();}
+      } else {
+        img_visible(false);
+        if (num < 8) get_img(num + 1); else get_img_reserve();
+      }
+    }
+  }
+  let title = replace_str(id_title.textContent);
+  xhr.open('GET', proxy + 'https://' + instance[num][0] + '/api/v1/search?fields=videoId&q=' + title, true);
+  xhr.send();
+}
+
+function export_list() {
+  let a = document.createElement("a");
+  let content = '{"radio":[';
+  for (let i = 0; i < id_radio.length; i++) {
+    content = content + '"' + id_radio.options[i].text + '"';
+    if (i < id_radio.length-1) content = content + ',\r\n';
+  }
+  content = content + ']}';
+  let file = new Blob([content], {type: 'text/plain'});
+  a.href = URL.createObjectURL(file);
+  a.download = 'playlist.txt';
+  a.click();
+}
+
+function check_list() {
+  let file = window.URL.createObjectURL(id_import.files[0]);
+  let xhr = new XMLHttpRequest();
+  xhr.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      try {
+        let myObj = JSON.parse(this.responseText);
+        if (myObj.radio.length > maxRadio) {alert('Ошибка, радиостанций больше ' + maxRadio); return;}
+        for (let i = 0; i < myObj.radio.length; i++) {
+          if (myObj.radio[i].length == 0) {alert('Ошибка, нет ссылки радиостанции ' + Number(i+1)); return;};
+          if (myObj.radio[i].length > 80) {alert('Ошибка, ссылка больше 80 символов\r\n' + myObj.radio[i]); return;};
+        }
+      } catch (e) {alert('Ошибка плейлиста'); return;}
+      let data = new FormData();
+      data.append('file', id_import.files[0]);
+      let xhr2 = new XMLHttpRequest();
+      xhr2.upload.onload = function() {
+        window.location.replace('/');
+      }
+      xhr2.upload.onerror = function() {
+        alert('Ошибка загрузки плейлиста');
+        window.location.replace('/');
+      }
+      xhr2.open('POST','import',true);
+      xhr2.send(data);
+    }
+  }
+  xhr.open('GET',file,true);
+  xhr.send();
+}
+
+
+function play_click() {
+  audioElement.src = id_radio.options[id_radio.selectedIndex].text;
+  id_pl.style.display = 'none'; 
+  id_st.style.display = 'block'; 
+  id_bitrate.style.display = 'block'; 
+  id_bt.textContent = 'DEMO';
+  audioElement.play();
+}  
+
+function stop_click(save) {
+  hide();
+  audioElement.pause();
+}
+
+function radio_switch(p) {
+ stop_click(0);
+ if (p) {
+  	if (id_radio.selectedIndex == 19) {id_radio.selectedIndex = 0;} 
+  	else {id_radio.selectedIndex = id_radio.selectedIndex + 1;}	
+  } else {
+  	if (id_radio.selectedIndex == 0) {id_radio.selectedIndex = 19;} 
+  	else {id_radio.selectedIndex = id_radio.selectedIndex - 1;}	
+  }
+  audioElement.src = id_radio.options[id_radio.selectedIndex].text; 
+  play_click();
+}
+
+function radio_click() {
+  stop_click(0);
+  audioElement.src = id_radio.options[id_radio.selectedIndex].text; 
+  play_click();
+} 
+
+function radio_save(p) {
+  let url = id_URL.value; 
+  url = url.replace('https:', 'http:');
+  if (url != '' && url.indexOf('http:') > -1) {
+    id_radio.options[id_radio.selectedIndex].text = url; 
+    get_http('radio?s='+p+'&n='+id_radio.value+'&url='+url);
+    id_URL.value = ''; 
+  } else alert('Ошибка ввода ссылки на радио');
+}
+
+function radio_del() {
+  let res = confirm('Вы действительно хотите удалить\r\n'+id_radio.options[id_radio.selectedIndex].text);
+  if (res) {
+    id_bitrate.style.display = 'none';
+    id_bt.textContent = '';
+    id_radio.options[id_radio.selectedIndex].text = id_radio.value; 
+    cmd('radio?s=1&n='+id_radio.value+'&url='+id_radio.value);  
+  }
+}
+
+function router_btn(){
+  let stat = '&static='+ id_staticIP.value
+  +'&mask='+ id_mask.value
+  +'&gateway='+ id_gateway.value
+  +'&dns='+ id_dns.value;
+  if (id_type.options.selectedIndex == 0) stat = '';
+  cmd('router?rout='+ id_router.checked
+  +'&dhcp='+ id_type.options.selectedIndex + stat
+  +'&ssid='+ encodeURIComponent(id_ssid.value)
+  +'&pass='+ encodeURIComponent(id_pass.value)
+  +'&rout2='+ id_router2.checked
+  +'&ssid2='+ encodeURIComponent(id_ssid2.value)
+  +'&pass2='+ encodeURIComponent(id_pass2.value)
+  +'&name_ap='+ encodeURIComponent(id_name_ap.value)
+  +'&llmnr='+ id_llmnr.checked
+  +'&host_llmnr='+ id_host_llmnr.value);
+  if (confirm('Настройки сохранены\r\nДля вступления изменений в силу требуется перезагрузить модуль')) reset_btn(10,true,true);
+}
+
+function time_btn() {
+  if(h_on.value.length < 2) h_on.value = '0' + h_on.value;
+  if(m_on.value.length < 2) m_on.value = '0' + m_on.value;
+  if(h_off.value.length < 2) h_off.value = '0' + h_off.value;
+  if(m_off.value.length < 2) m_off.value = '0' + m_off.value;
+  if(h_on.value>23||h_off.value>23) {alert('Ошибка ввода часов'); return;}
+  if(m_on.value>59||m_off.value>59) {alert('Ошибка ввода минут'); return;}
+  if(h_on.value==h_off.value && m_on.value==m_off.value) {alert('Ошибка, время включения и выключения не может совпадать'); return;}
+  cmd('/time?stime1='+ id_stime1.checked
+  +'&stime2='+ id_stime2.checked
+  +'&time_on='+ h_on.value + ':' + m_on.value
+  +'&time_off='+ h_off.value + ':' + m_off.value);
+  alert('Настройки сохранены');
+}
+
+function ntp_btn(){
+  if(ntp_timezone.value>13 || ntp_timezone.value<-11) {alert('Ошибка ввода часового пояса'); return;}
+  cmd('/ntp?server='+ ntp_server.value
+  +'&timezone='+ ntp_timezone.value); 
+  alert('Настройки сохранены');
+}
+
+function ir_save_btn(){
+  if (id_backgpio.value == id_nextgpio.value || id_irgpio.value == id_nextgpio.value || id_irgpio.value == id_backgpio.value) {alert('Ошибка, GPIO не могут совпадать'); return;}
+  id_code.value = ''; 
+  if (id_rxcode.textContent != '0') id_code.value = id_rxcode.textContent;
+  ircode[id_irselect.selectedIndex] = id_rxcode.textContent;
+  cmd('/remout?ir=' + id_remote.checked + '&igpio=' + id_irgpio.value + '&idx=' + id_irselect.selectedIndex + '&code=' + id_rxcode.textContent);
+  alert('Настройки сохранены');
+}
+
+function ir_del_btn(){
+  id_code.value = ''; 
+  ircode[id_irselect.selectedIndex] = '0';
+  cmd('/remout?ir=' + id_remote.checked + '&idx=' + id_irselect.selectedIndex + '&code=0');
+  alert('Настройки сохранены');
+}
+
+function gpio_btn(){
+  if (id_backgpio.value == id_nextgpio.value || id_irgpio.value == id_nextgpio.value || id_irgpio.value == id_backgpio.value) {alert('Ошибка, GPIO не могут совпадать'); return;}
+  cmd('/gpio?b=' + id_back.checked + '&n=' + id_next.checked + '&bgpio=' + id_backgpio.value + '&ngpio=' + id_nextgpio.value);
+  alert('Настройки сохранены');
+}
+
+function factory_reset(){
+  id_bitrate.style.display = 'none';
+  id_bt.textContent = '';
+  let xhr = new XMLHttpRequest();
+  xhr.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) reset_btn(10,true,true);
+  }
+  xhr.open('GET','factoryreset',true);
+  xhr.send();
+}
+
+function reset_btn(delay, reboot, h2){
+  id_main.style.display = 'none'; 
+  overlay.style.display = 'block';
+  if (h2) stBox.innerHTML = '<h2>Перезагрузка</h2>'; 
+  id_line.style.width = '0%';
+  id_progress.textContent = '0%';
+  let sec = 0;
+  let tm = setInterval(function() {
+    sec++;
+    let per = Math.round((sec/delay)*100);
+    id_progress.textContent = per + '%';
+    id_line.style.width = per + '%';
+  }, 1000);
+  if (reboot) cmd('reset');
+  setTimeout(function() {clearInterval(tm); window.location.replace('/');}, delay*1000);
+}
+
+function firmware_update() {
+  if (id_binfile.files.length > 0) {
+    id_main.style.display = 'none'; 
+    overlay.style.display = 'block';
+    stBox.innerHTML = '<h2>Загрузка прошивки</h2>';
+    let data = new FormData();
+    data.append('file', id_binfile.files[0]);
+    let xhr = new XMLHttpRequest();
+    xhr.upload.onprogress = function(e) {
+      if (e.lengthComputable) {
+      let pr = Math.round((e.loaded/e.total)*100);
+      id_progress.textContent = pr + '%';
+      id_line.style.width = pr + '%';
+    }}
+    xhr.upload.onload = function() {
+      reset_btn(32,false,true);
+    }
+    xhr.upload.onerror = function() {
+      alert('Ошибка загрузки прошивки');
+      window.location.replace('/');
+    }
+    xhr.open('POST','update',true);
+    xhr.send(data);  
+  } else {alert('Ошибка, не выбран файл прошивки');}
+}
+
+function hostlocal(txtval) {
+if (txtval != '') {
+  let res, i, Symb = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(i=0; i < txtval.length; i++) {
+    if (Symb.indexOf(txtval[i].toUpperCase()) < 0) {res = true;}
+    else {res = false; break;}
+  }
+  id_host.textContent = 'http://' + txtval.toLowerCase();
+  if (res) id_host.textContent = id_host.textContent + '.local/';
+  else id_host.textContent = id_host.textContent + '/';
+  id_host.href = id_host.textContent; 
+} else id_host.textContent = '';
+}
+
+function replace_str(str) {
+  str = str.replace(/[0-9]/g,'');
+  str = str.split('#').join('');
+  str = str.split('_').join('+');
+  str = str.split(' ').join('+');
+  return encodeURIComponent(str);
+}
+
+function check_rus(str) {
+  let Symb = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+  for(i=0; i < str.length; i++) {
+    if (Symb.indexOf(str[i].toUpperCase()) != -1) return true;
+  }
+  return false;
+}
+
+function key(s) {
+  let Symb = '0123456789';
+  if (s==1) Symb = Symb + '.';
+  if (s==2) Symb = Symb + '-';
+  if (s==3) Symb = Symb + '-.ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  SearchChar = String.fromCharCode(window.event.keyCode);
+  if (Symb.indexOf(SearchChar.toUpperCase()) < 0) return false;
+}
+</script></body></html>
